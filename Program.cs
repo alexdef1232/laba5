@@ -1,12 +1,10 @@
 ﻿using SaladApp.Models;
-using System.Security.Cryptography;
 namespace SaladApp;
 public static class Program
 {
     public static void Main()
     {
         var salad = new Salad();
-
         salad.Add(new RootVegetable("Морковь", 37), 100);
         salad.Add(new FruitVegetable("Помидор", 25), 110);
         salad.Add(new LeafyVegetable("Салат", 17), 60);

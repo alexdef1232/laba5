@@ -1,7 +1,4 @@
-﻿using System.Xml.Linq;
-
-namespace SaladApp.Models;
-
+﻿namespace SaladApp.Models;
 public class Dressing : FoodProduct
 {
     public virtual string Kind => "Заправка";

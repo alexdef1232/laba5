@@ -1,5 +1,4 @@
 ﻿namespace SaladApp.Models;
-
 public abstract class FoodProduct
 {
     public string Name { get; }

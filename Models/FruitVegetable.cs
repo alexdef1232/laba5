@@ -1,5 +1,4 @@
 ﻿namespace SaladApp.Models;
-
 public class FruitVegetable : Vegetable
 {
     public override string Kind => "Плодовый овощ";
