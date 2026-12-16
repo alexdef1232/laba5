@@ -46,7 +46,6 @@ public class Salad
         var ordered = descending
             ? query.OrderByDescending(item => item.FoodProduct.Calories)
             : query.OrderBy(item => item.FoodProduct.Calories);
-
         return ordered.ToList();
     }
     public void Show()
@@ -57,5 +56,19 @@ public class Salad
         }
         Console.WriteLine("Итого: {0} ккал ({1} г)", TotalCalories(), TotalWeight());
     }
+    public (FoodProduct FoodProduct, double Grams)? FindLowestCalorieProduct()
+    {
+        if (_items.Count == 0)
+            return null;
 
+        return _items.MinBy(item => item.FoodProduct.Calories);
+    }
+
+    public (FoodProduct FoodProduct, double Grams)? FindHighestCalorieProduct()
+    {
+        if (_items.Count == 0)
+            return null;
+
+        return _items.MaxBy(item => item.FoodProduct.Calories);
+    }
 }

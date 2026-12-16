@@ -23,5 +23,14 @@ public static class Program
         {
             Console.WriteLine("{0} — {1} г", ingredient.Describe(), grams);
         }
+        if (salad.FindLowestCalorieProduct() is { } lightest)
+        {
+            Console.WriteLine("Самый низкокалорийный компонент: {0} — {1} г", lightest.FoodProduct.Describe(), lightest.Grams);
         }
+
+        if (salad.FindHighestCalorieProduct() is { } heaviest)
+        {
+            Console.WriteLine("Самый калорийный компонент: {0} — {1} г", heaviest.FoodProduct.Describe(), heaviest.Grams);
+        }
+    }
 }
