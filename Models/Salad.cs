@@ -38,13 +38,24 @@ public class Salad
         }
             return Vegetables().Where(item => item.FoodProduct.Calories >= low && item.FoodProduct.Calories <= high).ToList();
     }
+    public double TotalWeight() => _items.Sum(item => item.Grams);
 
+    public List<(FoodProduct FoodProduct, double Grams)> SortVegetablesByCalories(bool descending = false)
+    {
+        var query = Vegetables();
+        var ordered = descending
+            ? query.OrderByDescending(item => item.FoodProduct.Calories)
+            : query.OrderBy(item => item.FoodProduct.Calories);
+
+        return ordered.ToList();
+    }
     public void Show()
     {
         foreach (var (foodproduct, grams) in _items)
         {
             Console.WriteLine("{0} — {1} г", foodproduct.Describe(),grams);
         }
-        Console.WriteLine("Итого: {0} ккал", TotalCalories());
+        Console.WriteLine("Итого: {0} ккал ({1} г)", TotalCalories(), TotalWeight());
     }
+
 }
